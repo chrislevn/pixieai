@@ -36,8 +36,8 @@ class PDF:
 
         # # Patient Notes section
         pdf.set_font("helvetica", size=16)  # Reset font size
-        if patient_note:
-            pdf.cell(text=patient_note, ln=2, align='L')
+        # if patient_note:
+        #     pdf.cell(text=patient_note, ln=2, align='L')
         
     
         pdf.set_font("helvetica", style='B', size=15, )  # Set font style to bold and increase font size

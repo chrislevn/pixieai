@@ -77,17 +77,26 @@ class ChatClient:
             await self.sender.on_audio_end()
 
     async def first_message(self) -> None:
-        
-        now = datetime.datetime.now(tz=datetime.timezone.utc)
-        now_str = now.strftime("%H:%M:%S")
+        pass
+        # now = datetime.datetime.now(tz=datetime.timezone.utc)
+        # now_str = now.strftime("%H:%M:%S")
 
         engine = pyttsx3.init()
         voices = engine.getProperty('voices')   
-        engine.setProperty('voice', voices[0].id)
-        engine.say("Hello, I am Pixie.")
+        volume = engine.getProperty('volume')
+        engine.setProperty('volume', volume+1.8)
+        # engine.setProperty('voice', voices[0].id)
+        engine.say("Hello")
         engine.runAndWait()
 
-        print(f"[{now_str}] {self.DEFAULT_ASSISTANT_ROLE_NAME}: Hello, I am Pixie.")
+        # print(f"[{now_str}] {self.DEFAULT_ASSISTANT_ROLE_NAME}: Hello")
+
+        # voices = engine.getProperty('voices')
+        # for voice in voices:
+        #     engine.setProperty('voice', voice.id)
+        #     engine.say('The quick brown fox jumped over the lazy dog.')
+        # engine.runAndWait()
+        # return
 
     async def run(self, *, socket: VoiceSocket) -> None:
         """Run the chat client.
