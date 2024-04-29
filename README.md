@@ -1,5 +1,8 @@
 # Pixie AI
 
+[![Tests](https://github.com/chrislevn/pixieai/actions/workflows/python-app.yml/badge.svg)](https://github.com/chrislevn/pixieai/actions/workflows/python-app.yml)
+<a href="#license"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
+[![Made with Python](https://img.shields.io/badge/Python->=3.10-blue?logo=python&logoColor=white)](https://python.org "Go to Python homepage")
 <img width="2402" alt="PixieAI (1)" src="https://github.com/chrislevn/pixieai/assets/32094007/14e786cf-0151-4172-9698-caf1564a55a2">
 
 This project aims to develop an artificial intelligence (AI) assistant to streamline the nurse visit process, saving time for both nurses, doctors, and patients.
@@ -37,7 +40,8 @@ Fork the repository and create a pull request with your contributions. Raise iss
 
 ## License
 
-This project is licensed under the Apache License 2.0. See the LICENSE file for details.
+<h2>License</h2>
+Released under <a href="/LICENSE">MIT</a> by <a href="https://github.com/chrislevn">@chrislevn</a>.
 
 ## Disclaimer
 
