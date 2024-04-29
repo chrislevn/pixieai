@@ -2,7 +2,6 @@ import google.generativeai as genai
 from pymongo import MongoClient
 from hume import HumeVoiceClient, MicrophoneInterface
 import os
-import pyttsx3
 from system import System
 from datetime import datetime
 import asyncio
