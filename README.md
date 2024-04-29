@@ -1,5 +1,4 @@
 # Pixie AI
-
 <a href="#license"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
 [![Made with Python](https://img.shields.io/badge/Python->=3.10-blue?logo=python&logoColor=white)](https://python.org "Go to Python homepage")
 <img width="2402" alt="PixieAI (1)" src="https://github.com/chrislevn/pixieai/assets/32094007/14e786cf-0151-4172-9698-caf1564a55a2">
@@ -12,7 +11,9 @@ Nurses in hospitals manage multiple patients daily and overwhelming workloads in
 
 ## Project features
 
-- **𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝗖𝗵𝗲𝗰𝗸-𝗜𝗻𝘀:** Before each check-in, Pixie AI contacts patients via bedside intercoms, posing standardized questions. We made sure the AI sounds as natural and fast as possible. These interactions are recorded and analyzed for emotional and health cues (patient's mood, condition, note, etc), helping to prioritize care needs.
+https://github.com/chrislevn/pixieai/assets/32094007/67d42822-9fd1-4b81-88be-5732fd5b9780
+
+- **𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝗖𝗵𝗲𝗰𝗸-𝗜𝗻𝘀:** Before each check-in, Pixie AI contacts patients via bedside intercoms, posing standardized questions. We made sure the AI sounds as natural and fast as possible. These interactions are recorded and analyzed for emotional and health cues (patient's mood, condition, note, etc), helping to prioritize care needs. This AI is using Gemini to generate responses.
 - **𝗦𝗺𝗮𝗿𝘁 𝗥𝗮𝗻𝗸𝗶𝗻𝗴 𝗦𝘆𝘀𝘁𝗲𝗺:** Using sentiment analysis, our system evaluates the urgency of each patient's situation, ranking them to ensure nurses attend to the most critical cases first.
 - **𝗥𝗲𝗮𝗹-𝗧𝗶𝗺𝗲 𝗨𝗽𝗱𝗮𝘁𝗲𝘀:** Nurses and doctors can check the order of their visit anytime. We prioritize patients who need urgent help first.
 - **PDF record retrival:** Each patient will have a PDF record of their infomation and notes history.
@@ -28,10 +29,16 @@ Nurses in hospitals manage multiple patients daily and overwhelming workloads in
 
 - Clone this repository
 - Create environment settings: `cp .env.example .env`
-- Fill in the required environment variables in the `.env` file
+- Fill in the required environment variables in the `.env` file. Make sure you have MongoDB, Hume, Resend, and Google Gemini API Keys.
 - Install required dependencies: `make install`
-- Run the chat: `make chat`
-- Get the Streamlit UI: `make run`
+
+### Instructions: 
+1. To create new patient or nurse, read `unit_test.py`, edit and run it.
+2. Run the chat: `make chat`
+3. Get the Streamlit UI: `make run`
+
+- All PDF records will be saved in `records` folder.
+- All QR code will be saved in `qr_code` folder.
 
 ## Contributing
 
