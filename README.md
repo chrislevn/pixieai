@@ -29,10 +29,16 @@ https://github.com/chrislevn/pixieai/assets/32094007/67d42822-9fd1-4b81-88be-573
 
 - Clone this repository
 - Create environment settings: `cp .env.example .env`
-- Fill in the required environment variables in the `.env` file
+- Fill in the required environment variables in the `.env` file. Make sure you have MongoDB, Hume, Resend, and Google Gemini API Keys.
 - Install required dependencies: `make install`
-- Run the chat: `make chat`
-- Get the Streamlit UI: `make run`
+
+### Instructions: 
+1. To create new patient or nurse, read `unit_test.py`, edit and run it.
+2. Run the chat: `make chat`
+3. Get the Streamlit UI: `make run`
+
+- All PDF records will be saved in `records` folder.
+- All QR code will be saved in `qr_code` folder.
 
 ## Contributing
 
