@@ -1,6 +1,5 @@
 # Pixie AI
 
-[![Tests](https://github.com/chrislevn/pixieai/actions/workflows/python-app.yml/badge.svg)](https://github.com/chrislevn/pixieai/actions/workflows/python-app.yml)
 <a href="#license"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
 [![Made with Python](https://img.shields.io/badge/Python->=3.10-blue?logo=python&logoColor=white)](https://python.org "Go to Python homepage")
 <img width="2402" alt="PixieAI (1)" src="https://github.com/chrislevn/pixieai/assets/32094007/14e786cf-0151-4172-9698-caf1564a55a2">
@@ -21,16 +20,18 @@ Nurses in hospitals manage multiple patients daily and overwhelming workloads in
 - **Simple UI**: We made simple UI with Streamlit for doctors/nurses to check their visit order and patient's records.
 - **Alert system**: When a patient have high priority, the system will send an alert to corresponding doctor/nurse.
 
-**Techstack:** Gemini, Hume AI, MongoDB, Streamlit, Python.
+**Techstack:** Gemini, Hume AI, MongoDB, Streamlit, Resend, Python.
 
 ## Getting started
 
 ### Setting Up:
 
 - Clone this repository
-- Install required dependencies: `pip install -r requirements.txt`
+- Create environment settings: `cp .env.example .env`
+- Fill in the required environment variables in the `.env` file
+- Install required dependencies: `make install`
 - Run the chat: `make chat`
-- Get the Streamlit UI: `make ui`
+- Get the Streamlit UI: `make run`
 
 ## Contributing
 
