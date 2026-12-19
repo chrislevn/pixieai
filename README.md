@@ -1,56 +1,131 @@
 # Pixie AI
-<a href="#license"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
+
+<a href="#-license"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
 [![Made with Python](https://img.shields.io/badge/Python->=3.10-blue?logo=python&logoColor=white)](https://python.org "Go to Python homepage")
-<img width="2402" alt="PixieAI (1)" src="https://github.com/chrislevn/pixieai/assets/32094007/14e786cf-0151-4172-9698-caf1564a55a2">
+![Databricks GenAI World Cup 2024](https://img.shields.io/badge/Databricks%20GenAI%20World%20Cup-2024%20winner-FF3621)
 
-This project aims to develop an artificial intelligence (AI) assistant to streamline the nurse visit process, saving time for both nurses, doctors, and patients.
+An AI assistant that runs nurse check-ins over the bedside intercom, ranks patients by urgency, and
+alerts the right nurse or doctor, so care teams spend their time on the patients who need it most.
 
-## Motivation
+🎬 Demo and write-up: [Devpost: Pixie AI](https://devpost.com/software/pixie-ai)
 
-Nurses in hospitals manage multiple patients daily and overwhelming workloads in high-stress environments. They often have to care for more patients than recommended, which leads to increased medical errors, burnout, and even patient mortality. According to Penn LDI, a single additional patient per nurse can raise the likelihood of patient mortality by 7% and significantly increase nurse burnout rates. Pixie AI aims to save nurses and doctors checkup time to focus more on patient's care.
+<img width="2402" alt="PixieAI architecture" src="https://github.com/chrislevn/pixieai/assets/32094007/14e786cf-0151-4172-9698-caf1564a55a2">
 
-## Project features
+## 📑 Table of contents
+
+- [Why Pixie AI](#-why-pixie-ai)
+- [Features](#-features)
+- [Getting started](#-getting-started)
+- [Configuration](#%EF%B8%8F-configuration)
+- [Repository](#-repository)
+- [Status](#-status)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Acknowledgements](#-acknowledgements)
+- [Disclaimer](#%EF%B8%8F-disclaimer)
+
+## 🎯 Why Pixie AI
+
+**Situation:** Hospital nurses look after many patients a day in a high-stress setting, often more
+than recommended. That leads to more medical errors, burnout and even higher patient mortality:
+according to Penn LDI, each additional patient per nurse raises the likelihood of patient mortality
+by 7% and significantly increases burnout.
+
+**Task:** Save nurses and doctors check-up time by automating the routine questions, then tell them
+whom to see first, so they can focus on patient care.
+
+## ✨ Features
 
 https://github.com/chrislevn/pixieai/assets/32094007/67d42822-9fd1-4b81-88be-5732fd5b9780
 
-- **𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝗖𝗵𝗲𝗰𝗸-𝗜𝗻𝘀:** Before each check-in, Pixie AI contacts patients via bedside intercoms, posing standardized questions. We made sure the AI sounds as natural and fast as possible. These interactions are recorded and analyzed for emotional and health cues (patient's mood, condition, note, etc), helping to prioritize care needs. This AI is using Gemini to generate responses.
-- **𝗦𝗺𝗮𝗿𝘁 𝗥𝗮𝗻𝗸𝗶𝗻𝗴 𝗦𝘆𝘀𝘁𝗲𝗺:** Using sentiment analysis, our system evaluates the urgency of each patient's situation, ranking them to ensure nurses attend to the most critical cases first.
-- **𝗥𝗲𝗮𝗹-𝗧𝗶𝗺𝗲 𝗨𝗽𝗱𝗮𝘁𝗲𝘀:** Nurses and doctors can check the order of their visit anytime. We prioritize patients who need urgent help first.
-- **PDF record retrival:** Each patient will have a PDF record of their infomation and notes history.
-- **Quick QR Checkin:** Each patient will have a QR code to quickly input their ID.
-- **Simple UI**: We made simple UI with Streamlit for doctors/nurses to check their visit order and patient's records.
-- **Alert system**: When a patient have high priority, the system will send an alert to corresponding doctor/nurse.
+- **Automated check-ins:** before each check-in, Pixie AI contacts patients over bedside intercoms
+  and asks standardized questions in a natural, fast voice (Hume AI). Gemini generates the responses.
+  Each conversation is recorded and analysed for emotional and health cues (mood, condition, notes).
+- **Smart ranking:** sentiment analysis scores how urgent each patient's situation is and ranks
+  patients so nurses reach the most critical cases first.
+- **Real-time visit order:** nurses and doctors can check their visit order at any time; urgent
+  patients come first.
+- **PDF records:** each patient gets a PDF record of their information and note history.
+- **Quick QR check-in:** each patient gets a QR code to enter their ID quickly.
+- **Simple UI:** a Streamlit dashboard for doctors and nurses to see the visit order and patient records.
+- **Alerts:** when a patient is high priority, the assigned doctor or nurse gets an email alert through Resend.
 
-**Techstack:** Gemini, Hume AI, MongoDB, Streamlit, Resend, Python.
+**Tech stack:** Gemini, Hume AI, MongoDB, Streamlit, Resend, Python.
 
-## Getting started
+## 🚀 Getting started
 
-### Setting Up:
+### Prerequisites
 
-- Clone this repository
-- Create environment settings: `cp .env.example .env`
-- Fill in the required environment variables in the `.env` file. Make sure you have MongoDB, Hume, Resend, and Google Gemini API Keys.
-- Install required dependencies: `make install`
+Install or sign up for these yourself; the repo doesn't ship them:
 
-### Instructions: 
-1. To create new patient or nurse, read `unit_test.py`, edit and run it.
-2. Run the chat: `make chat`
-3. Get the Streamlit UI: `make run`
+- Python ≥ 3.10 and `pip`
+- A MongoDB database (for example [MongoDB Atlas](https://www.mongodb.com/atlas))
+- API keys for [Google Gemini](https://ai.google.dev/), [Hume AI](https://www.hume.ai/) and [Resend](https://resend.com/)
+- A microphone and speakers for the voice check-in
 
-- All PDF records will be saved in `records` folder.
-- All QR code will be saved in `qr_code` folder.
+### Install and run
 
-## Contributing
+```bash
+git clone https://github.com/chrislevn/pixieai.git
+cd pixieai
+cp .env.example .env      # then fill it in, see Configuration
+make install              # pip3 install -r requirements.txt
+make chat                 # start the voice check-in
+make run                  # in another terminal: the Streamlit dashboard
+```
 
-We welcome contributions to this project! If you have experience in AI, NLP, or healthcare software development, feel free to:
+To create patients or nurses, edit and run the examples in [`unit_test.py`](unit_test.py).
+PDF records are saved to `records/` and QR codes to `qr_code/`. All commands are in the
+[`Makefile`](Makefile).
 
-Fork the repository and create a pull request with your contributions. Raise issues to report bugs or suggest improvements.
+### Tests
 
-## License
+```bash
+make test   # runs unit_test.py (needs a reachable MongoDB)
+```
 
-<h2>License</h2>
-Released under <a href="/LICENSE">MIT</a> by <a href="https://github.com/chrislevn">@chrislevn</a>.
+## ⚙️ Configuration
 
-## Disclaimer
+Every variable (MongoDB URI and the Gemini, Hume and Resend keys) is listed in
+[`.env.example`](.env.example).
 
-This AI assistant is intended as a tool to support nurses and patients. It should not be used as a replacement for professional medical advice or diagnosis.
+## 📁 Repository
+
+| File | What it does |
+| --- | --- |
+| [`chat.py`](chat.py) | Voice check-in with Hume AI and Gemini |
+| [`system.py`](system.py) | Patients, QR codes, visit order and MongoDB access |
+| [`ui.py`](ui.py) | Streamlit dashboard |
+| [`app.py`](app.py) | FastAPI endpoint for patient lookup |
+| [`record.py`](record.py), [`pdf.py`](pdf.py) | Conversation summaries, priority and PDF records |
+| [`objects.py`](objects.py) | Data models |
+| [`hume/`](hume/) | Vendored copy of the Hume Python SDK |
+
+## 📍 Status
+
+- ✅ Voice check-ins, urgency ranking, PDF records, QR check-in, Streamlit dashboard and email alerts are implemented
+- ✅ Won the Databricks GenAI World Cup 2024 (team version: [stephanienguyen2020/pixieai](https://github.com/stephanienguyen2020/pixieai))
+- ⚠️ Hackathon prototype: not validated for clinical use or reviewed for HIPAA compliance
+
+## 🤝 Contributing
+
+Contributions are welcome, especially from people with AI, NLP or healthcare software experience.
+Fork the repo, create a feature branch, and open a pull request; use Issues to report bugs or
+suggest improvements.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE) by [@chrislevn](https://github.com/chrislevn).
+
+## 🙏 Acknowledgements
+
+- [Hume AI](https://www.hume.ai/) for empathic voice, [Google Gemini](https://ai.google.dev/) for
+  responses, [MongoDB](https://www.mongodb.com/) for storage, [Resend](https://resend.com/) for
+  email, and [Streamlit](https://streamlit.io/) for the dashboard
+- Co-built for the hackathon with [@stephanienguyen2020](https://github.com/stephanienguyen2020)
+- Nurse-staffing research: [Penn LDI](https://ldi.upenn.edu/)
+
+## ⚠️ Disclaimer
+
+This AI assistant is a tool to support nurses and patients. It is not a replacement for
+professional medical advice or diagnosis.
